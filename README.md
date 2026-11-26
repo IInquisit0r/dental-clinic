@@ -27,10 +27,10 @@
 
 ```bash
 # Python 3.12+
-(cd python && python3 clinic_scheduler.py && python3 -m unittest -v test_clinic_scheduler)
+cd python && python3 clinic_scheduler.py && python3 -m unittest -v test_clinic_scheduler
 
 # Java 21 + Maven
-(cd java && mvn test && mvn package && java -jar target/dental-clinic-1.0.0.jar)
+cd java && mvn test && mvn package && java -jar target/dental-clinic-1.0.0.jar
 
 # PostgreSQL 18 — один раз: роль для текущего пользователя и база clinic
 sudo -u postgres createuser -s "$USER"
