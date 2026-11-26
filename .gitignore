@@ -1,0 +1,13 @@
+# Java / Maven
+java/target/
+*.class
+# Python
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+.venv/
+# IDE
+.idea/
+.vscode/
+*.iml
