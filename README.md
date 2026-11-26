@@ -23,21 +23,26 @@
 
 ## Запуск
 
+Каждый блок выполняется из корня репозитория (`dental-clinic/`).
+
 ```bash
 # Python 3.12+
-cd python
-python3 clinic_scheduler.py
-python3 -m unittest -v test_clinic_scheduler
+(cd python && python3 clinic_scheduler.py && python3 -m unittest -v test_clinic_scheduler)
 
 # Java 21 + Maven
-cd java
-mvn test
-mvn package && java -jar target/dental-clinic-1.0.0.jar
+(cd java && mvn test && mvn package && java -jar target/dental-clinic-1.0.0.jar)
 
-# PostgreSQL 18
+# PostgreSQL 18 — один раз: роль для текущего пользователя и база clinic
+sudo -u postgres createuser -s "$USER"
+createdb clinic
+
 psql -d clinic -f sql/01_schema.sql -f sql/02_seed.sql -f sql/03_queries.sql
 psql -d clinic -f sql/04_tests.sql
 ```
+
+`01_schema.sql` начинается с `DROP SCHEMA ... CASCADE`, поэтому скрипты можно запускать повторно.
+В выводе `04_tests.sql` строки `ERROR:` ожидаемы: каждый тест намеренно нарушает ограничение,
+и СУБД должна отклонить операцию.
 
 ## Соглашения
 
